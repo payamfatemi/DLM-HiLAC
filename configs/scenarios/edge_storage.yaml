@@ -1,0 +1,4 @@
+name: edge_storage
+label_fa: ظرفیت ذخیره‌سازی Edge
+parameter: environment.edge_storage_mb
+values: [20480, 40960, 61440, 81920, 102400]

@@ -1,0 +1,4 @@
+name: arrival_rate
+label_fa: نرخ ورود داده
+parameter: data.synthetic_base_arrival_rate
+values: [20, 40, 60, 80, 100]

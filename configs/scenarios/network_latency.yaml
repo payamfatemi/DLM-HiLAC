@@ -1,0 +1,4 @@
+name: network_latency
+label_fa: تأخیر شبکه
+parameter: environment.default_latency_ms
+values: [5, 10, 20, 40, 80]

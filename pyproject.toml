@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hilac-dlm"
+version = "0.1.0"
+description = "پیاده‌سازی پژوهشی HiLAC-DLM برای مدیریت تطبیقی چرخه عمر داده در IoT-Edge-Cloud"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "pyarrow>=14",
+  "PyYAML>=6.0",
+  "torch>=2.2",
+  "gymnasium>=0.29",
+  "matplotlib>=3.8",
+  "scipy>=1.11"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+hilac-dlm = "hilac_dlm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,100 @@
+seed: 42
+
+data:
+  processed_path: data/processed/shanghai_workload.parquet
+  slot_minutes: 10
+  synthetic_base_arrival_rate: 40
+  synthetic_sources: 12
+  real_arrival_rate_override: null
+
+environment:
+  simulation_steps: 300
+  top_k: 8
+  max_active_batches: 512
+  n_iot: 12
+  n_edge: 4
+  n_cloud: 1
+  max_replicas: 3
+  decision_interval_seconds: 1.0
+  freshness_target: 0.80
+  freshness_violation_budget: 0.10
+  traffic_budget_mb: 80.0
+  default_bandwidth_mbps: 50.0
+  default_latency_ms: 20.0
+  link_reliability: 0.98
+  cloud_reliability: 0.999
+  edge_reliability: 0.985
+  iot_reliability: 0.96
+  iot_storage_mb: 512.0
+  edge_storage_mb: 20480.0
+  cloud_storage_mb: 1048576.0
+  iot_energy_j: 4000.0
+  edge_energy_j: 100000.0
+  cloud_energy_j: 1000000000.0
+  iot_compute: 1.0
+  edge_compute: 10.0
+  cloud_compute: 100.0
+  tx_power_iot_w: 1.2
+  tx_power_edge_w: 3.0
+  tx_power_cloud_w: 8.0
+  compute_energy_coeff: 0.08
+  storage_energy_coeff: 0.0005
+  queue_delay_coeff: 0.005
+  processing_delay_coeff: 0.02
+  storage_delay_coeff: 0.001
+  migration_budget_mb: 500.0
+  dwell_time_steps: 5
+  hysteresis_threshold: 0.05
+  trigger_utility_threshold: 0.10
+  trigger_node_threshold: 0.10
+  trigger_cost_threshold: 0.10
+  reference_delay_seconds: 1.0
+  reference_energy_j: 10.0
+  reference_traffic_mb: 50.0
+  max_batch_size_mb: 50.0
+  max_compute_demand: 10.0
+  max_age_steps: 120
+
+model:
+  hidden_dim: 128
+  gru_layers: 1
+  operation_dim: 5
+  reduction_dim: 3
+  retention_dim: 4
+  replica_dim: 3
+
+training:
+  total_steps: 20000
+  rollout_size: 256
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  update_epochs: 4
+  minibatch_size: 64
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  reward_clip: 100.0
+  checkpoint_path: checkpoints/hilac_dlm.pt
+
+cost_weights:
+  delay: 1.0
+  freshness_violation: 1.0
+  storage_pressure: 0.5
+  load_imbalance: 0.2
+  migration: 0.2
+  data_loss: 1.0
+  delivered_utility: 0.5
+
+lyapunov:
+  V: 1.0
+  beta_energy: 0.05
+  beta_traffic: 0.05
+  beta_freshness: 0.2
+  per_node_energy_budget_j: 6.0
+
+experiment:
+  seeds: [11, 22, 33, 44, 55]
+  evaluation_episodes: 5
+  output_dir: results

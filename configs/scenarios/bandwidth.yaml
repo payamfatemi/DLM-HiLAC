@@ -1,0 +1,4 @@
+name: bandwidth
+label_fa: پهنای باند شبکه
+parameter: environment.default_bandwidth_mbps
+values: [10, 25, 50, 75, 100]

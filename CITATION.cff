@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "DLM-HiLAC: Constraint-Aware Data Lifecycle Management for IoT–Edge–Cloud Systems Using Hierarchical PPO and GRU-Based Temporal Encoding"
+type: software
+authors:
+  - family-names: Fatemi
+    given-names: Seyed Payam
+    affiliation: "Department of Computer Engineering, Islamic Azad University, Tabriz, Iran"
+  - family-names: Derakhshanfard
+    given-names: Nahideh
+    affiliation: "Department of Computer Engineering, Islamic Azad University, Tabriz, Iran"
+version: "0.1.0"
+keywords: [IoT, edge computing, data lifecycle management, PPO, GRU, Lyapunov optimization]
